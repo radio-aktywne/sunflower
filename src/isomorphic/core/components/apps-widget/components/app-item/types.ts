@@ -1,4 +1,5 @@
 type App = {
+  color?: string;
   emoji: string;
   name: string;
   url: string;
@@ -6,5 +7,4 @@ type App = {
 
 export type AppItemInput = {
   app: App;
-  color: "blue" | "green" | "red" | "yellow";
 };

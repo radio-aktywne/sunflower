@@ -1,6 +1,8 @@
 import "server-only";
 import * as z from "zod";
 
+import { commonLocalizationConstants } from "../../common/localization/constants";
+
 export const ConfigSchemas = {
   Config: z
     .object({
@@ -22,6 +24,7 @@ export const ConfigSchemas = {
             typeof value === "string" ? (JSON.parse(value) as unknown) : value,
           z.array(
             z.object({
+              color: z.string().nonempty().optional(),
               emoji: z.string().nonempty(),
               name: z.string().nonempty(),
               url: z.url(),
@@ -68,6 +71,17 @@ export const ConfigSchemas = {
                     .prefault({}),
                 })
                 .prefault({}),
+            })
+            .prefault({}),
+        })
+        .prefault({}),
+      localization: z
+        .object({
+          locales: z
+            .object({
+              default: z
+                .enum(commonLocalizationConstants.locales.supported)
+                .default("pl"),
             })
             .prefault({}),
         })

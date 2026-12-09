@@ -20,7 +20,8 @@ You can configure the app at runtime using various environment variables:
   scheme of the icanhazdadjoke API
   (default: `https`)
 - `SUNFLOWER__APPS` -
-  apps to display as a JSON array of objects with `name`, `emoji` and `url`
+  apps to display as a JSON array of objects
+  with `name`, `emoji`, `url` and optional `color` (name of a theme color)
   (default: `[]`)
 - `SUNFLOWER__DEBUG` -
   enable debug mode
@@ -37,6 +38,10 @@ You can configure the app at runtime using various environment variables:
 - `SUNFLOWER__IDENTITY__USERS__DEBUG__TRAITS__PICTURES__PROFILE__URL` -
   profile picture URL of the debug user
   (default: ``)
+- `SUNFLOWER__LOCALIZATION__LOCALES__DEFAULT` -
+  locale to use when neither the user's preferred locale
+  nor the locales accepted by the client are supported
+  (default: `pl`)
 - `SUNFLOWER__SERVER__HOST` -
   host to run the server on
   (default: `0.0.0.0`)
