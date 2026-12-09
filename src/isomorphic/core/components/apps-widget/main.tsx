@@ -1,38 +1,42 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { SimpleGrid, Title } from "@mantine/core";
+import { EmptyState } from "@mantine/core";
+import { PageHeader, Panel } from "@radio-aktywne/ui";
 
 import type { AppsWidgetInput } from "./types";
 
+import { useIdentity } from "../../../identity/hooks/use-identity";
 import { useLocalization } from "../../../localization/hooks/use-localization";
 import { AppItem } from "./components/app-item";
-import { constants } from "./constants";
 
 export function AppsWidget({ apps }: AppsWidgetInput) {
+  const { identity } = useIdentity();
   const { localization } = useLocalization();
+
+  const name = identity.user?.traits.names.display;
+  const title = name
+    ? localization.localize(msg({ message: `Hello, ${name}` }))
+    : localization.localize(msg({ message: "Hello" }));
 
   if (apps.length === 0)
     return (
-      <Title ta="center">
-        {localization.localize(msg({ message: "No apps" }))}
-      </Title>
+      <>
+        <PageHeader title={title} />
+        <Panel title={localization.localize(msg({ message: "Apps" }))}>
+          <EmptyState
+            title={localization.localize(msg({ message: "No apps" }))}
+          />
+        </Panel>
+      </>
     );
 
   return (
-    <SimpleGrid
-      cols={{ base: 1, md: 4, sm: 3, xs: 2 }}
-      p="xs"
-      spacing="xl"
-      w="100%"
-    >
+    <>
+      <PageHeader title={title} />
       {apps.map((app, index) => (
-        <AppItem
-          app={app}
-          color={constants.colors[index % constants.colors.length]!}
-          key={index}
-        />
+        <AppItem app={app} key={index} />
       ))}
-    </SimpleGrid>
+    </>
   );
 }

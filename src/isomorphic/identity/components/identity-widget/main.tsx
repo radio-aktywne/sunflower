@@ -1,10 +1,11 @@
 "use client";
 
 import { msg } from "@lingui/core/macro";
-import { UserMenu } from "@radio-aktywne/ui";
+import { Menu } from "@mantine/core";
+import { NavMenu } from "@radio-aktywne/ui";
 import { trimEnd } from "es-toolkit/string";
 import { usePathname, useSearchParams } from "next/navigation";
-import { MdLogout, MdManageAccounts } from "react-icons/md";
+import { TbLogout, TbUser } from "react-icons/tb";
 
 import type { IdentityWidgetInput } from "./types";
 
@@ -40,21 +41,14 @@ export function IdentityWidget({ urls }: IdentityWidgetInput) {
   });
 
   return (
-    <UserMenu
-      items={[
-        {
-          icon: MdManageAccounts,
-          label: localization.localize(msg({ message: "Account" })),
-          url: accountUrl,
-        },
-        {
-          color: "red",
-          icon: MdLogout,
-          label: localization.localize(msg({ message: "Logout" })),
-          url: "/auth/logout",
-        },
-      ]}
-      user={{ name: identity.user.traits.names.display }}
-    />
+    <NavMenu label={identity.user.traits.names.display}>
+      <Menu.Item component="a" href={accountUrl} leftSection={<TbUser />}>
+        {localization.localize(msg({ message: "Account" }))}
+      </Menu.Item>
+      <Menu.Divider />
+      <Menu.Item component="a" href="/auth/logout" leftSection={<TbLogout />}>
+        {localization.localize(msg({ message: "Logout" }))}
+      </Menu.Item>
+    </NavMenu>
   );
 }
