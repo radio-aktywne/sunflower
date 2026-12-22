@@ -30,8 +30,8 @@ msgstr "Konto"
 msgid "An unexpected error occurred"
 msgstr "Wystąpił nieoczekiwany błąd"
 
-#: src/app/(root)/(main)/(home)/page.tsx:21
-#: src/app/(root)/layout.tsx:45
+#: src/app/(root)/(main)/(home)/page.tsx:20
+#: src/app/(root)/layout.tsx:44
 #: src/isomorphic/core/components/apps-widget/main.tsx:26
 msgid "Apps"
 msgstr "Aplikacje"
@@ -88,7 +88,7 @@ msgstr "Strona główna"
 msgid "Invalid input"
 msgstr "Nieprawidłowe dane wejściowe"
 
-#: src/app/(root)/layout.tsx:39
+#: src/app/(root)/layout.tsx:38
 msgid "Launcher app 🧭"
 msgstr "Launcher app 🧭"
 
