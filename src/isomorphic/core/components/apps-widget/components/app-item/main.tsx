@@ -5,7 +5,7 @@ import type { AppItemInput } from "./types";
 
 export function AppItem({ app }: AppItemInput) {
   return (
-    <Paper component="a" href={app.url} shadowColor={app.color}>
+    <Paper color={app.color} component="a" href={app.url}>
       <Stack align="center" h="100%" justify="center" p="md">
         <Text fz="h1">{app.emoji}</Text>
         <Title lineClamp={1} order={3}>
